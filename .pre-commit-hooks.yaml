@@ -1,0 +1,14 @@
+- id: sembrance
+  name: sembrance
+  description: Reformat prose with semantic line breaks (Markdown, reStructuredText and code comments).
+  entry: sembrance
+  language: rust
+  types_or: [markdown, rst, rust, python, javascript, jsx, ts, tsx, go, c, java, ruby, shell, toml, yaml, css, lua]
+  require_serial: false
+
+- id: sembrance-markdown
+  name: sembrance (Markdown only)
+  description: Reformat Markdown prose with semantic line breaks.
+  entry: sembrance
+  language: rust
+  types: [markdown]

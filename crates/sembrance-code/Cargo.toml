@@ -1,0 +1,63 @@
+[package]
+name = "sembrance-code"
+description = "Source code comment and docstring frontend for the sembrance semantic line break formatter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["lang-core"]
+# Grammars that are small and cheap to compile.
+lang-core = ["rust", "python", "javascript", "typescript", "go", "c", "java", "ruby", "bash", "toml", "yaml", "css", "lua"]
+# Everything, including the large grammars (several MB of binary each).
+lang-all = ["lang-core", "cpp", "c-sharp", "swift", "kotlin", "php", "zig", "haskell", "elixir"]
+rust = ["dep:tree-sitter-rust"]
+python = ["dep:tree-sitter-python"]
+javascript = ["dep:tree-sitter-javascript"]
+typescript = ["dep:tree-sitter-typescript"]
+go = ["dep:tree-sitter-go"]
+c = ["dep:tree-sitter-c"]
+java = ["dep:tree-sitter-java"]
+ruby = ["dep:tree-sitter-ruby"]
+bash = ["dep:tree-sitter-bash"]
+toml = ["dep:tree-sitter-toml-ng"]
+yaml = ["dep:tree-sitter-yaml"]
+css = ["dep:tree-sitter-css"]
+lua = ["dep:tree-sitter-lua"]
+cpp = ["dep:tree-sitter-cpp"]
+c-sharp = ["dep:tree-sitter-c-sharp"]
+swift = ["dep:tree-sitter-swift"]
+kotlin = ["dep:tree-sitter-kotlin-ng"]
+php = ["dep:tree-sitter-php"]
+zig = ["dep:tree-sitter-zig"]
+haskell = ["dep:tree-sitter-haskell"]
+elixir = ["dep:tree-sitter-elixir"]
+
+[dependencies]
+sembrance-core.workspace = true
+sembrance-markdown.workspace = true
+tree-sitter.workspace = true
+unicode-width.workspace = true
+tree-sitter-rust = { version = "0.24.2", optional = true }
+tree-sitter-python = { version = "0.25.0", optional = true }
+tree-sitter-javascript = { version = "0.25.0", optional = true }
+tree-sitter-typescript = { version = "0.23.2", optional = true }
+tree-sitter-go = { version = "0.25.0", optional = true }
+tree-sitter-c = { version = "0.24.2", optional = true }
+tree-sitter-java = { version = "0.23.5", optional = true }
+tree-sitter-ruby = { version = "0.23.1", optional = true }
+tree-sitter-bash = { version = "0.25.1", optional = true }
+tree-sitter-toml-ng = { version = "0.7.0", optional = true }
+tree-sitter-yaml = { version = "0.7.2", optional = true }
+tree-sitter-css = { version = "0.25.0", optional = true }
+tree-sitter-lua = { version = "0.5.0", optional = true }
+tree-sitter-cpp = { version = "0.23.4", optional = true }
+tree-sitter-c-sharp = { version = "0.24.0", optional = true }
+tree-sitter-swift = { version = "0.7.4", optional = true }
+tree-sitter-kotlin-ng = { version = "1.1.0", optional = true }
+tree-sitter-php = { version = "0.25.2", optional = true }
+tree-sitter-zig = { version = "1.1.2", optional = true }
+tree-sitter-haskell = { version = "0.24.1", optional = true }
+tree-sitter-elixir = { version = "0.3.5", optional = true }

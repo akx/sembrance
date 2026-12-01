@@ -1,0 +1,12 @@
+[package]
+name = "sembrance-core"
+description = "Semantic line break engine: sentence and clause detection and line layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+sentencex.workspace = true
+unicode-width.workspace = true

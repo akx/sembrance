@@ -1,0 +1,15 @@
+[package]
+name = "sembrance-markdown"
+description = "Markdown frontend for the sembrance semantic line break formatter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+sembrance-core.workspace = true
+pulldown-cmark.workspace = true
+unicode-width.workspace = true
+# GitHub's renderer (a port of cmark-gfm), used as a second verifier.
+comrak = { version = "1.2.0", default-features = false }

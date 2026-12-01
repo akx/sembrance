@@ -1,0 +1,60 @@
+[package]
+name = "sembrance"
+description = "Fast semantic line break formatter for Markdown, reStructuredText and source code comments"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["sembr", "sembrance", "formatter", "markdown", "restructuredtext", "comments"]
+categories = ["command-line-utilities", "text-processing"]
+
+[features]
+default = ["lang-core"]
+lang-core = ["sembrance-code/lang-core"]
+lang-all = ["sembrance-code/lang-all"]
+
+[dependencies]
+sembrance-core.workspace = true
+sembrance-markdown.workspace = true
+sembrance-rst.workspace = true
+sembrance-code.workspace = true
+anstream = "1.0.0"
+anstyle = "1.0.14"
+anyhow = "1.0.105"
+clap = { version = "4.6.9", features = ["derive"] }
+ignore = "0.4.35"
+rayon = "1.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+similar = "3.2.1"
+toml = { version = "1.2.2", default-features = false, features = ["parse", "serde"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[workspace]
+resolver = "3"
+members = [".", "crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/akx/sembrance"
+rust-version = "1.88"
+
+[workspace.dependencies]
+sembrance-core = { version = "0.1.0", path = "crates/sembrance-core" }
+sembrance-markdown = { version = "0.1.0", path = "crates/sembrance-markdown" }
+sembrance-code = { version = "0.1.0", path = "crates/sembrance-code", default-features = false }
+sembrance-rst = { version = "0.1.0", path = "crates/sembrance-rst" }
+sentencex = "0.1.35"
+unicode-width = "0.2.3"
+pulldown-cmark = { version = "0.13.6", default-features = false }
+tree-sitter = "0.27.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
