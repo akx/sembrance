@@ -18,6 +18,20 @@ $ sembrance --diff src/lib.rs  # show what would change
 $ cat notes.md | sembrance     # stdin to stdout
 ```
 
+## Installation
+
+Prebuilt binaries for Linux, macOS and Windows are attached to each
+[GitHub release](https://github.com/akx/sembrance/releases).
+Each one has a build provenance attestation, which you can check with
+`gh attestation verify sembrance-<target>.tar.gz --repo akx/sembrance`.
+
+sembrance is not published on crates.io; to build from source, install it straight from the repository:
+
+```console
+$ cargo install --git https://github.com/akx/sembrance sembrance
+$ cargo install --git https://github.com/akx/sembrance sembrance --features lang-all  # also C++, C#, Swift, Kotlin, PHP, Zig, Haskell, Elixir
+```
+
 ## What it does
 
 Given this hard-wrapped paragraph:

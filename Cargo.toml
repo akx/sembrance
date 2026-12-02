@@ -6,6 +6,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+publish = false
 readme = "README.md"
 keywords = ["sembr", "sembrance", "formatter", "markdown", "restructuredtext", "comments"]
 categories = ["command-line-utilities", "text-processing"]
@@ -42,7 +43,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/akx/sembrance"
-rust-version = "1.88"
+rust-version = "1.100"
 
 [workspace.dependencies]
 sembrance-core = { version = "0.1.0", path = "crates/sembrance-core" }
